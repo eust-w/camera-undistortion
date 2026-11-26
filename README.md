@@ -49,6 +49,20 @@ camera-geometry inspect-camera --config configs/device_orbbec_example.yaml
 camera-geometry validate-calibration --config configs/device_orbbec_example.yaml
 ```
 
+### Reproducible install
+
+Dependencies are locked in `uv.lock` (all optional groups, every platform). To
+install exactly the locked versions instead of resolving afresh:
+
+```bash
+uv sync --extra dev            # or: --extra server / --extra torch
+uv run pytest
+```
+
+Without `uv`, export the lock to a requirements file first:
+`uv export --frozen --no-emit-project --no-hashes --extra dev -o requirements-dev.txt`.
+CI fails if `uv.lock` is out of date with `pyproject.toml` (`uv lock --check`).
+
 The example contains placeholder right-camera intrinsics. It demonstrates the schema and CLI, not a verified calibration for your device.
 
 For a stereo episode, provide its own calibration and an input directory matching the [pipeline](src/camera_geometry/pipeline.py) layout:

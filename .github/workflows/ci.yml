@@ -16,6 +16,8 @@ jobs:
       - run: pip install ruff
       - run: ruff check src tests scripts --select F,E9
       - run: ruff format --check src/camera_geometry || true
+      - run: pip install uv
+      - run: uv lock --check   # uv.lock must stay in sync with pyproject.toml
 
   typecheck:
     runs-on: ubuntu-latest
@@ -38,5 +40,5 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - run: sudo apt-get update && sudo apt-get install -y libgl1 libglib2.0-0
-      - run: pip install -e ".[dev]" torch --index-url https://pypi.org/simple --extra-index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e ".[dev,server]" torch --index-url https://pypi.org/simple --extra-index-url https://download.pytorch.org/whl/cpu
       - run: python -m pytest tests/ -q

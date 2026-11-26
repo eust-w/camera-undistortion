@@ -26,7 +26,7 @@ dependencies = [
 [project.optional-dependencies]
 torch = ["torch>=2.2"]
 server = ["fastapi>=0.110", "uvicorn>=0.29", "python-multipart>=0.0.9"]
-dev = ["pytest>=8", "ruff", "hypothesis", "mypy", "pyarrow"]
+dev = ["pytest>=8", "ruff", "hypothesis", "mypy", "pyarrow", "httpx2"]  # httpx2: starlette.testclient for the service tests
 
 [project.scripts]
 camera-geometry = "camera_geometry.cli:main"
